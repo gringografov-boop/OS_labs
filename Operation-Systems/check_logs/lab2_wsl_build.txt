@@ -1,0 +1,22 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (6.2s)
+-- Generating done (1.8s)
+-- Build files have been written to: /mnt/c/Users/Гриша/OneDrive/Desktop/OS_Labs/Operation-Systems/build-chk2
+[ 11%] Building CXX object lab2/CMakeFiles/lab2_logic.dir/code/common.cpp.o
+[ 22%] Building CXX object common/code/os/CMakeFiles/os.dir/os.cpp.o
+[ 33%] Building CXX object common/code/os/CMakeFiles/os.dir/os_posix.cpp.o
+[ 44%] Linking CXX static library liblab2_logic.a
+[ 44%] Built target lab2_logic
+[ 55%] Linking CXX static library libos.a
+[ 55%] Built target os
+[ 77%] Building CXX object lab2/CMakeFiles/lab2_parent.dir/code/parent/main.cpp.o
+[ 77%] Building CXX object lab2/CMakeFiles/lab2_child.dir/code/child/main.cpp.o
+[ 88%] Linking CXX executable ../bin/lab2/lab2_child
+[100%] Linking CXX executable ../bin/lab2/lab2_parent
+[100%] Built target lab2_child
+[100%] Built target lab2_parent

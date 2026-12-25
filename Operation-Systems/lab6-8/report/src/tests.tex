@@ -1,0 +1,16 @@
+\section{Тестирование и strace}
+Сборка и проверка выполнялись в Ubuntu под WSL2 (GCC 13.3, libzmq и cppzmq из пакетов \texttt{libzmq3-dev}, \texttt{cppzmq-dev}) командой \texttt{cmake -S . -B build6 -DLAB=6}. Интеграционный тест \texttt{tests/test\_lab6\_8.py} завершился успешно (\texttt{Ran 1 test, OK}). Примеры запускались под \texttt{strace -f -tt -e trace=\%process,\%network,kill}~\cite{strace}; полные трассы лежат в \texttt{strace/trace\_basic.txt} и \texttt{strace/trace\_kill9.txt}.
+
+\subsection{Примеры запросов}
+Сценарий \texttt{basic} проверяет создание узлов в дереве, словарь, пачку из трёх команд \texttt{exec} без ожидания ответов, \texttt{ping} и \texttt{remove}. Сценарий \texttt{kill9} завершает узел~5 сигналом \texttt{SIGKILL}: его потомок~3 становится недоступным, а узлы~10 и~15 продолжают отвечать.
+\lstinputlisting[language={},caption={Вывод примеров (пустая строка между сценариями)}]{lab6-8/strace/examples_output.txt}
+
+\subsection{Разбор strace}
+В трассе сценария \texttt{kill9} видно:
+\begin{itemize}
+\item \texttt{clone} и \texttt{execve} --- порождение вычислительного узла командой \texttt{create} (через \texttt{os::CreateProc}), а также \texttt{clone3} --- потоки ввода-вывода ZeroMQ.
+\item \texttt{connect} на порт \texttt{20000+id} и \texttt{sendto}/\texttt{recvfrom} с содержимым \texttt{PING|10|} и \texttt{OK|1} --- обмен сообщениями по пути до узла.
+\item \texttt{SIGKILL} и \texttt{+++ exited +++} --- завершение узла~5.
+\item \texttt{connect} на порт 20005 с ошибкой \texttt{ECONNREFUSED} после этого и ответ \texttt{ERR|unavailable} от родительского узла --- недоступность потомка обнаруживается быстро, без зависания.
+\end{itemize}
+\lstinputlisting[language={},caption={Фрагмент трассы сценария kill9}]{lab6-8/report/inc/trace_kill9_excerpt.txt}

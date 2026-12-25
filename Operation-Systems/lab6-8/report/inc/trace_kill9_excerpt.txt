@@ -1,0 +1,20 @@
+5232  18:53:22.916624 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x79a549a18c90) = 5233
+5232  18:53:23.235659 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x79a549a18c90) = 5238
+5232  18:53:23.537112 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x79a549a18c90) = 5241
+5232  18:53:24.202168 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0x79a549a18c90) = 5244
+5240  18:53:24.825412 +++ killed by SIGKILL +++
+5239  18:53:24.825826 +++ killed by SIGKILL +++
+5238  18:53:24.826574 +++ killed by SIGKILL +++
+5232  18:53:24.827560 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=5238, si_uid=1000, si_status=SIGKILL, si_utime=0, si_stime=3 /* 0.03 s
+5237  18:53:25.351857 getsockopt(12, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+5237  18:53:25.526427 getsockopt(12, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+5237  18:53:25.679031 getsockopt(12, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+5237  18:53:25.856726 sendto(11, "\1\0\0\17ERR|unavailable", 19, 0, NULL, 0) = 19
+5235  18:53:25.859105 recvfrom(11, "\1\0\0\17ERR|unavailable", 8192, 0, NULL, NULL) = 19
+5237  18:53:26.532534 sendto(11, "\1\0\0\17ERR|unavailable", 19, 0, NULL, 0) = 19
+5235  18:53:26.535023 recvfrom(11, "\1\0\0\17ERR|unavailable", 8192, 0, NULL, NULL) = 19
+5237  18:53:27.619805 sendto(11, "\1\0\0\17ERR|unavailable", 19, 0, NULL, 0) = 19
+5235  18:53:27.622350 recvfrom(11, "\1\0\0\17ERR|unavailable", 8192, 0, NULL, NULL) = 19
+5237  18:53:29.058517 sendto(11, "\1\0\0\17ERR|unavailable", 19, 0, NULL, 0) = 19
+5235  18:53:29.060672 recvfrom(11, "\1\0\0\17ERR|unavailable", 8192, 0, NULL, NULL) = 19
+5232  18:53:29.735228 wait4(5238, [{WIFSIGNALED(s) && WTERMSIG(s) == SIGKILL}], WNOHANG, NULL) = 5238

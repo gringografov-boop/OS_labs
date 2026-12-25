@@ -1,0 +1,25 @@
+PASS composites then prime
+PASS negative stops both processes
+PASS two is prime
+PASS zero and one ignored
+PASS EOF after last value without newline
+PASS EOF before first value
+PASS invalid text and multiple values
+PASS range overflow
+PASS int minimum stops
+PASS int maximum is prime
+PASS largest even int
+PASS whitespace plus and CRLF
+PASS large input and partial writes
+PASS file name containing spaces
+PASS unicode file name
+PASS invalid output directory
+PASS 300 consecutive request-response exchanges
+PASS executable path containing spaces
+PASS missing child executable
+PASS exec error reported to parent
+PASS empty file name / EOF
+PASS empty file name / EOF
+PASS child checks argument count
+23 integration tests passed
+exit 0

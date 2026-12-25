@@ -1,0 +1,9 @@
+37613 22:50:25.810193 execve("/usr/bin/sed", ["sed", "-i", "s/foo/FOO/g", "/tmp/lab1_run/input.txt"], 0x7ffed0570730 /* 18 vars...
+37613 22:50:25.818816 openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3 <0.000101>
+37613 22:50:25.849314 openat(AT_FDCWD, "/tmp/lab1_run/input.txt", O_RDONLY) = 3 <0.000091>
+37613 22:50:25.850257 openat(AT_FDCWD, "/tmp/lab1_run/sedFyyVAi", O_RDWR|O_CREAT|O_EXCL, 0600) = 4 <0.000138>
+37613 22:50:25.851318 read(3, "hello world\nfoo bar\nfoo baz\n", 4096) = 28 <0.000101>
+37613 22:50:25.852023 fchown(4, 1000, 1000) = 0 <0.000095>
+37613 22:50:25.853160 write(4, "hello world\nFOO bar\nFOO baz\n", 28) = 28 <0.000121>
+37613 22:50:25.853623 rename("/tmp/lab1_run/sedFyyVAi", "/tmp/lab1_run/input.txt") = 0 <0.001682>
+37613 22:50:25.855909 exit_group(0)     = ?

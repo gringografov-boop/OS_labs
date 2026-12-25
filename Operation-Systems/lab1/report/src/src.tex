@@ -1,0 +1,37 @@
+\section{Методика эксперимента}
+\subsection{Среда}
+Эксперимент выполнен в WSL2 на Linux. Параметры среды:
+
+\begin{center}
+\begin{tabular}{p{0.25\textwidth}p{0.65\textwidth}}
+Параметр & Значение \\
+\hline
+ОС & Ubuntu 24.04.3 LTS \\
+Ядро Linux & 6.6.87.2-microsoft-standard-WSL2 \\
+Утилита strace & strace -- version 6.8 \\
+Программа sed & sed (GNU sed) 4.9 \\
+\end{tabular}
+\end{center}
+
+\subsection{Выбор программы}
+Программа \texttt{sed} --- потоковый редактор текста~\cite{sed}. Режим \texttt{-i} (правка файла на месте) выбран потому, что при нём программа работает с несколькими видами ресурсов: загружает библиотеки, выделяет память, читает входной файл, создаёт временный файл и подменяет исходный файл результатом.
+
+\subsection{Команды}
+Входной файл содержит три строки, две из которых входят подстроку \texttt{foo}. Трасса снята командами:
+\begin{verbatim}
+printf 'hello world\nfoo bar\nfoo baz\n' > input.txt
+strace -f -tt -T -o sed.strace sed -i 's/foo/FOO/g' input.txt
+cat input.txt
+\end{verbatim}
+Флаги \texttt{strace}: \texttt{-f} --- трассировать дочерние процессы, \texttt{-tt} --- выводить время каждого вызова, \texttt{-T} --- длительность вызова, \texttt{-o} --- записать журнал в файл~\cite{strace}. После запуска в файле осталась строка \texttt{hello world}, а две другие стали \texttt{FOO bar} и \texttt{FOO baz}: замена выполнена.
+
+Для ручной проверки ту же работу можно выполнить без скрипта. Сводную таблицу даёт \texttt{strace -c}, а фильтры \texttt{-e trace=...} показывают вызовы по группам. Для этого отчёта эти команды отдельно не запускались, все результаты ниже взяты из журнала первой команды:
+\begin{verbatim}
+strace -c -o sed.summary sed -i 's/foo/FOO/g' input.txt
+strace -e trace=file    sed -i 's/foo/FOO/g' input.txt
+strace -e trace=process sed -i 's/foo/FOO/g' input.txt
+strace -e trace=memory  sed -i 's/foo/FOO/g' input.txt
+strace -e trace=desc    sed -i 's/foo/FOO/g' input.txt
+\end{verbatim}
+\subsection{Обработка трассы}
+Журнал разобран программно: для каждой строки выделены имя вызова, аргументы, результат и длительность. Вызовы объединены в группы по назначению. Функционал программы, для которого вызов выполнялся, определён по аргументам: по имени открываемого файла (библиотека, локаль, входной или временный файл) и по дескриптору, который был получен при открытии. Назначение каждого вызова сверялось с руководством по системным вызовам~\cite{syscalls}.

@@ -1,0 +1,34 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done (8.9s)
+-- Generating done (2.8s)
+-- Build files have been written to: /mnt/c/Users/Гриша/OneDrive/Desktop/OS_Labs/Operation-Systems/build-chk4
+[  6%] Building CXX object lab4/CMakeFiles/lab4_ipc.dir/code/ipc_posix.cpp.o
+[ 13%] Building CXX object lab4/lab2/CMakeFiles/lab2_logic.dir/code/common.cpp.o
+[ 20%] Building CXX object common/code/os/CMakeFiles/os.dir/os.cpp.o
+[ 26%] Building CXX object common/code/os/CMakeFiles/os.dir/os_posix.cpp.o
+[ 33%] Linking CXX static library liblab2_logic.a
+[ 33%] Built target lab2_logic
+[ 40%] Linking CXX static library libos.a
+[ 40%] Built target os
+[ 53%] Building CXX object lab4/lab2/CMakeFiles/lab2_parent.dir/code/parent/main.cpp.o
+[ 53%] Building CXX object lab4/lab2/CMakeFiles/lab2_child.dir/code/child/main.cpp.o
+[ 60%] Linking CXX static library liblab4_ipc.a
+[ 60%] Built target lab4_ipc
+[ 66%] Building CXX object lab4/CMakeFiles/lab4_child.dir/code/child/main.cpp.o
+[ 73%] Linking CXX executable ../../bin/lab2/lab2_child
+[ 80%] Linking CXX executable ../../bin/lab2/lab2_parent
+[ 80%] Built target lab2_child
+[ 80%] Built target lab2_parent
+[ 86%] Linking CXX executable ../bin/lab4/lab4_child
+[ 86%] Built target lab4_child
+[ 93%] Building CXX object lab4/CMakeFiles/lab4_parent.dir/code/parent/main.cpp.o
+[100%] Linking CXX executable ../bin/lab4/lab4_parent
+[100%] Built target lab4_parent

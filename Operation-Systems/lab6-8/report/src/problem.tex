@@ -1,0 +1,23 @@
+\section{Цель работы}
+Приобретение практических навыков в управлении серверами сообщений (№6), применении отложенных вычислений (№7) и интеграции программных систем друг с другом (№8)~\cite{task}.
+
+\section{Задание}
+Реализовать распределённую систему асинхронной обработки запросов из узлов двух видов: управляющего и вычислительных. Узлы объединяются в топологию, определённую вариантом, и обмениваются сообщениями через очереди сообщений. Система проверяет доступность узлов. При аварийном завершении (\texttt{kill -9}) вычислительного узла его потомки могут стать недоступными, но родительские узлы сохраняют работоспособность.
+
+\subsection{Вариант 29}
+\begin{itemize}
+\item Топология 3 --- вычислительные узлы хранятся в бинарном дереве поиска, параметр \texttt{parent} игнорируется.
+\item Набор команд 2 --- локальный целочисленный словарь на каждом узле (ключ \texttt{[A-Za-z0-9]+}).
+\item Проверка доступности 2 --- команда \texttt{ping id}.
+\item Сервер сообщений --- ZeroMQ.
+\end{itemize}
+
+\subsection{Команды}
+\begin{itemize}
+\item \texttt{create id [parent]} --- создать узел; ответы \texttt{Ok: pid}, \texttt{Error: Already exists}, \texttt{Error: Parent is unavailable}.
+\item \texttt{remove id} --- удалить узел; ответы \texttt{Ok}, \texttt{Error: Not found}, \texttt{Error: Node is unavailable}.
+\item \texttt{exec id name value} --- сохранить значение, ответ \texttt{Ok:id}.
+\item \texttt{exec id name} --- прочитать значение, ответ \texttt{Ok:id: value} или \texttt{Ok:id: 'name' not found}.
+\item \texttt{ping id} --- ответ \texttt{Ok: 1} (доступен), \texttt{Ok: 0} (недоступен) или \texttt{Error: Not found}.
+\end{itemize}
+Команды \texttt{exec} и \texttt{ping} выполняются асинхронно: пока одна ждёт ответа узла, можно вводить следующую.

@@ -1,0 +1,73 @@
+### basic
+> create 10
+Ok: 5185
+> create 5
+Ok: 5190
+> create 15
+Ok: 5199
+> create 3
+Ok: 5202
+> create 10
+Error: Already exists
+> exec 10 MyVar
+Ok:10: 'MyVar' not found
+> exec 10 MyVar 5
+Ok:10
+> exec 10 MyVar
+Ok:10: 5
+> exec 3 Key 42
+Ok:3
+> exec 3 Key
+Ok:3: 42
+> exec 99 Key
+Error:99: Not found
+> exec 15 A 1
+> exec 15 B 2
+> exec 15 A
+Ok:15
+Ok:15
+Ok:15: 1
+> ping 3
+Ok: 1
+> ping 77
+Error: Not found
+> remove 5
+Ok
+> ping 3
+Error: Not found
+> remove 5
+Error: Not found
+
+### kill9
+> create 10
+Ok: 5233
+> create 5
+Ok: 5238
+> create 15
+Ok: 5241
+> create 3
+Ok: 5244
+> ping 5
+Ok: 1
+# kill -9 node 5 (pid 5238)
+> ping 5
+Ok: 0
+> ping 3
+Ok: 0
+> ping 10
+Ok: 1
+> ping 15
+Ok: 1
+> exec 3 x 1
+Error:3: Node is unavailable
+> exec 15 x 1
+Ok:15
+> exec 15 x
+Ok:15: 1
+> create 4
+Error: Parent is unavailable
+> remove 15
+Ok
+> ping 15
+Error: Not found
+

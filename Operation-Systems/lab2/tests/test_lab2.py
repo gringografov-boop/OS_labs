@@ -9,7 +9,7 @@ import sys
 import tempfile
 
 parent = Path(sys.argv[1]).resolve()
-child = parent.with_name('child.exe' if parent.suffix.lower() == '.exe' else 'child')
+child = parent.with_name(parent.name.replace('parent', 'child'))
 passed = 0
 
 

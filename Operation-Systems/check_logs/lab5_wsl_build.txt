@@ -1,0 +1,25 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (5.3s)
+-- Generating done (1.8s)
+-- Build files have been written to: /mnt/c/Users/Гриша/OneDrive/Desktop/OS_Labs/Operation-Systems/build-chk5
+[ 18%] Building CXX object lab5/CMakeFiles/lab5_impl1.dir/code/impl1.cpp.o
+[ 18%] Building CXX object lab5/CMakeFiles/lab5_impl2.dir/code/impl2.cpp.o
+[ 27%] Building CXX object common/code/os/CMakeFiles/os.dir/os.cpp.o
+[ 36%] Building CXX object common/code/os/CMakeFiles/os.dir/os_posix.cpp.o
+[ 54%] Linking CXX shared library ../bin/lab5/liblab5_impl2.so
+[ 54%] Linking CXX shared library ../bin/lab5/liblab5_impl1.so
+[ 54%] Built target lab5_impl2
+[ 54%] Built target lab5_impl1
+[ 63%] Building CXX object lab5/CMakeFiles/lab5_static.dir/code/static.cpp.o
+[ 72%] Linking CXX static library libos.a
+[ 72%] Built target os
+[ 81%] Building CXX object lab5/CMakeFiles/lab5_dynamic.dir/code/dynamic.cpp.o
+[ 90%] Linking CXX executable ../bin/lab5/lab5_static
+[ 90%] Built target lab5_static
+[100%] Linking CXX executable ../bin/lab5/lab5_dynamic
+[100%] Built target lab5_dynamic
